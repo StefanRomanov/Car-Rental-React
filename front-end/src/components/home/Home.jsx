@@ -1,32 +1,31 @@
 import React from 'react';
-import Link from "react-router-dom/es/Link";
+import { Link } from "react-router-dom";
+import { Container, Button } from 'react-bootstrap';
 
-import {UserConsumer} from "../../context/UserContext";
+import { UserConsumer } from "../../context/UserContext";
 
 
 const Home = (props) => {
     return (
         <div className="home">
-            <div className='container mt-3'>
-                <section className='jumbotron text-center shadow'>
-                    <div className='container justify-content-between'>
-                        <h1 className='jumbotron-heading font-weight-bold'>Welcome to RentCar !</h1>
-                        <h3 className="mb-4">Fast and easy car renting</h3>
+            <Container className='mt-3'>
+                <div className='p-5 mb-4 bg-light rounded-3 shadow'>
+                    <Container fluid className='py-5'>
+                        <h1 className='display-5 fw-bold'>Welcome to ridetrack !</h1>
+                        <p className="col-md-8 fs-4">Fast and easy car renting</p>
                         <div>
-                            <Link to='/cars/all' className='btn btn-primary mr-3 shadow-sm'>Car fleet</Link>
+                            <Button as={Link} to='/cars/all' variant="primary" className='me-3'>Car fleet</Button>
                             {
                                 props.user.isLoggedIn ?
-                                                props.user.role !== 'ADMIN'
-                                                    ? (<Link to='/cars/available' className='btn btn-secondary ml-3 shadow-sm'>Available
-                                                        cars</Link>)
-                                                    : (<Link to='/rents/pending' className='btn btn-secondary ml-3 shadow-sm'>Pending
-                                                        rents</Link>)
+                                    props.user.role !== 'ADMIN'
+                                        ? (<Button as={Link} to='/cars/available' variant="secondary">Available cars</Button>)
+                                        : (<Button as={Link} to='/rents/pending' variant="secondary">Pending rents</Button>)
                                     : ''
                             }
                         </div>
-                    </div>
-                </section>
-            </div>
+                    </Container>
+                </div>
+            </Container>
         </div>
     )
 };
@@ -36,8 +35,8 @@ const HomeWithUserContext = (props) => {
     return (
         <UserConsumer>
             {
-                ({user}) => (
-                    <Home {...props} user={user}/>
+                ({ user }) => (
+                    <Home {...props} user={user} />
                 )
             }
         </UserConsumer>

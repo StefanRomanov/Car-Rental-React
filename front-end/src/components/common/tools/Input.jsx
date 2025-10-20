@@ -1,21 +1,11 @@
 import React from 'react';
-
+import { Form } from 'react-bootstrap';
 
 const Input = (props) => {
-    let className = 'form-control';
-    if (props.value !== '') {
-        if (props.valid) {
-            className = 'form-control is-valid'
-        } else {
-            className = 'form-control is-invalid'
-        }
-    }
-
     return (
-        <div className='form-group'>
-            <label className='form-control-label' htmlFor={props.name}>{props.label}</label>
-            <input
-                className={className}
+        <Form.Group className="mb-3">
+            <Form.Label htmlFor={props.name}>{props.label}</Form.Label>
+            <Form.Control
                 onChange={props.onChange}
                 type={props.type}
                 name={props.name}
@@ -27,8 +17,10 @@ const Input = (props) => {
                 required={props.required}
                 onFocus={props.onfocus}
                 onBlur={props.onblur}
+                isInvalid={props.value !== '' && !props.valid}
+                isValid={props.value !== '' && props.valid}
             />
-        </div>
+        </Form.Group>
     )
 };
 
